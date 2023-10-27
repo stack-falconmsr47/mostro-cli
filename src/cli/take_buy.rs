@@ -26,7 +26,7 @@ pub async fn execute_take_buy(
     let content = Some(Content::Peer(peer));
 
     // Create takebuy message
-    let takebuy_message = MostroMessage::new(
+    let take_buy_message = MostroMessage::new(
         0,
         Some(*order_id),
         Some(master_pubkey),
@@ -36,7 +36,7 @@ pub async fn execute_take_buy(
     .as_json()
     .unwrap();
 
-    send_order_id_cmd(client, my_key, mostro_key, takebuy_message, true).await?;
+    send_order_id_cmd(client, my_key, mostro_key, take_buy_message, true).await?;
 
     Ok(())
 }
